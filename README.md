@@ -1,21 +1,22 @@
-# PROJECT: UNLIMITED — Build 01
+# PROJECT: UNLIMITED — Build 02
 
-This is the first connected mobile-game foundation for iPhone-sized screens.
+Replace the repository's existing `index.html` with this version.
 
 ## Included
-- Lightweight 3D fictional city, San Palma
-- Walk and drive modes
-- Enter/exit vehicle interaction
-- Touch joystick, boost and brake controls
-- First-person / third-person camera toggle
-- Driving HUD and on-foot HUD states
-- Minimap and one objective with a cash reward
+- Expanded procedural 3D city with multiple districts and roads
+- Third-person and first-person camera modes
+- On-foot movement and vehicle driving
+- Four selectable vehicle types with different handling values
+- Six paint colors
+- Garage interface and vehicle selection
+- Ambient traffic
+- Exploration objectives and credit rewards
+- Minimap and expanded map screen
+- Local save data for credits, vehicle, paint, and objective progress
+- Touch joystick, boost, brake, enter/exit controls
 
-## Run it
-The game uses Three.js from a CDN, so an internet connection is required.
-Open `index.html` in a modern browser that supports WebGL. On iPhone, Safari is the target browser.
+## Publish
+Upload `index.html` to the root of the `project-unlimited` GitHub repository and choose to replace the existing file. Commit the change. GitHub Pages will update the existing website address.
 
-A local file preview may be restricted by iOS. To make a shareable web address, the folder must eventually be published using a static web host. This ZIP is the actual source project; it is not a native App Store app.
-
-## Current scope
-This is a playable foundation, not a finished GTA-scale game. The city and vehicle assets are lightweight placeholders so the core controls and game-state transitions work on mobile hardware. Later builds can add richer environments, traffic, missions, garages, save data, audio, and multiplayer infrastructure.
+## Notes
+This is an expanded browser-game build, not a finished commercial open-world game. It uses Three.js from a CDN and therefore needs an internet connection. The save is local to the browser/device. Multiplayer, online accounts, detailed character animation, audio, and production-grade physics are not included yet.

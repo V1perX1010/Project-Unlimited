@@ -3,148 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>PROJECT: UNLIMITED</title>
+<meta name="theme-color" content="#101410">
+<title>PROJECT: UNLIMITED — Build 02</title>
 <style>
-:root{--lime:#b7ff45;--bg:#101410;--panel:rgba(12,17,13,.88);--line:rgba(183,255,69,.35)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;color:#fff;font-family:Arial,Helvetica,sans-serif;touch-action:none}
+:root{--lime:#b7ff45;--dark:#101410;--panel:rgba(9,14,10,.9);--edge:rgba(183,255,69,.38);--muted:#aab4a8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101410;color:#fff;font-family:Arial,Helvetica,sans-serif;touch-action:none}
 #game{position:fixed;inset:0}canvas{display:block}
-#top{position:fixed;top:env(safe-area-inset-top,10px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-.brand{font-weight:900;letter-spacing:2px;font-size:13px;text-shadow:0 2px 8px #000}.brand span{color:var(--lime)}
-.pill{background:var(--panel);border:1px solid var(--line);padding:8px 11px;border-radius:9px;font-size:11px;font-weight:bold}
-#leftHud{position:fixed;left:12px;top:58px;width:155px;pointer-events:none}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0006}
-.small{font-size:10px;color:#b9c2b7;letter-spacing:1px;text-transform:uppercase}.value{font-size:19px;font-weight:900;margin-top:4px}.lime{color:var(--lime)}
-#objective{margin-top:8px;font-size:11px;line-height:1.4}
-#rightHud{position:fixed;right:12px;top:58px;display:flex;flex-direction:column;gap:7px;align-items:flex-end;pointer-events:none}
-#speed{display:none;min-width:90px;text-align:right}
-#map{position:fixed;right:12px;bottom:105px;width:112px;height:112px;border-radius:12px;background:rgba(9,14,10,.88);border:1px solid var(--line);overflow:hidden;pointer-events:none}
-#map canvas{width:100%;height:100%}
-#controls{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px;pointer-events:none}
-#stickArea{width:124px;height:124px;position:relative;pointer-events:auto}
+button{font:inherit;cursor:pointer;touch-action: manipulation}
+#topbar{position:fixed;top:env(safe-area-inset-top,8px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:4}
+.brand{font-size:13px;font-weight:1000;letter-spacing:2px;text-shadow:0 2px 8px #000}.brand b{color:var(--lime)}
+.pill,.panel{background:var(--panel);border:1px solid var(--edge);border-radius:11px;backdrop-filter:blur(8px);box-shadow:0 4px 18px #0006}
+.pill{padding:8px 10px;font-size:10px;font-weight:900;letter-spacing:.8px}
+#hudLeft{position:fixed;left:12px;top:56px;width:166px;padding:11px;z-index:3;pointer-events:none}
+.kicker{font-size:9px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
+.money{font-size:22px;color:var(--lime);font-weight:1000;margin:4px 0 10px}
+#objective{font-size:11px;line-height:1.4;margin-top:5px}
+#hudRight{position:fixed;right:12px;top:56px;display:flex;flex-direction:column;align-items:flex-end;gap:7px;z-index:3;pointer-events:none}
+#speedPanel{display:none;padding:9px 12px;min-width:94px;text-align:right}
+#speed{font-size:25px;font-weight:1000;color:var(--lime)}
+#bottom{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;padding:0 12px;z-index:5;pointer-events:none}
+#stickArea{width:122px;height:122px;position:relative;pointer-events:auto}
 #stickBase{position:absolute;inset:0;border-radius:50%;background:#0c110dcc;border:1px solid #b7ff4570}
-#stick{position:absolute;width:48px;height:48px;left:38px;top:38px;border-radius:50%;background:#b7ff45cc;border:2px solid white;box-shadow:0 0 15px #b7ff4570}
-#buttons{display:grid;grid-template-columns:repeat(2,62px);gap:8px;pointer-events:auto}
-.ctrl{height:54px;border-radius:13px;background:#111b13eF;border:1px solid var(--line);color:white;font-size:10px;font-weight:800;letter-spacing:.5px}
-.ctrl.primary{background:#b7ff45;color:#101410;border-color:#d7ff9b}
-#modeButtons{position:fixed;top:calc(45px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:6px;pointer-events:auto}
-#modeButtons button{font-size:9px;padding:7px 9px}
-#toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#101410ee;border:1px solid var(--lime);border-radius:12px;padding:12px 16px;font-weight:bold;font-size:12px;display:none;text-align:center;max-width:80%}
-#help{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:9px;color:#d7ddd5;text-shadow:0 2px 4px #000;pointer-events:none;white-space:nowrap}
-@media(min-width:700px){#leftHud{top:75px}#rightHud{top:75px}#controls{padding:0 30px}#stickArea{width:140px;height:140px}#stick{left:46px;top:46px}}
+#stick{position:absolute;left:37px;top:37px;width:48px;height:48px;border-radius:50%;background:#b7ff45d9;border:2px solid #fff;box-shadow:0 0 16px #b7ff4570}
+#buttons{display:grid;grid-template-columns:repeat(2,62px);gap:7px;pointer-events:auto}
+.ctrl{height:49px;border-radius:12px;background:#101810ed;border:1px solid var(--edge);color:white;font-size:9px;font-weight:900;letter-spacing:.5px}
+.ctrl.primary{background:var(--lime);color:#101410;border-color:#e1ffb2}
+#quick{position:fixed;right:12px;top:calc(100px + env(safe-area-inset-top,0px));display:flex;gap:6px;z-index:6}
+#quick button{padding:7px 9px;height:auto}
+#mapBox{position:fixed;right:12px;bottom:105px;width:112px;height:112px;border-radius:12px;overflow:hidden;background:#0d130e;border:1px solid var(--edge);z-index:2;pointer-events:none}
+#mapCanvas{width:100%;height:100%}
+#toast{position:fixed;left:50%;top:43%;transform:translate(-50%,-50%);display:none;z-index:20;background:#101810f5;border:1px solid var(--lime);padding:12px 16px;border-radius:12px;font-size:12px;font-weight:900;text-align:center;max-width:85%;box-shadow:0 8px 30px #0009}
+#help{position:fixed;bottom:145px;left:50%;transform:translateX(-50%);font-size:9px;color:#f1f4ef;text-shadow:0 2px 5px #000;white-space:nowrap;z-index:2;pointer-events:none}
+.overlay{position:fixed;inset:0;background:#050805c9;z-index:15;display:none;align-items:center;justify-content:center;padding:18px}
+.dialog{width:min(420px,100%);max-height:82vh;overflow:auto;background:#111811;border:1px solid var(--edge);border-radius:17px;padding:17px;box-shadow:0 12px 40px #000b}
+.dialog h2{font-size:18px;margin:0 0 5px;letter-spacing:1px}.sub{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.vehicle{background:#1a241b;border:1px solid #43513e;border-radius:12px;padding:10px;text-align:left;color:white}
+.vehicle.selected{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+.vehicle strong{display:block;font-size:12px;margin-bottom:5px}.vehicle span{font-size:10px;color:var(--muted)}
+.actions{display:flex;gap:8px;margin-top:13px}.actions button{flex:1}
+#notice{font-size:10px;color:#aeb9ab;margin-top:10px;line-height:1.4}
+@media(min-width:700px){#hudLeft{top:70px}#hudRight{top:70px}#bottom{padding:0 28px}#stickArea{width:140px;height:140px}#stick{left:46px;top:46px}#buttons{grid-template-columns:repeat(2,72px)}.ctrl{height:56px}}
 </style>
 </head>
 <body>
 <div id="game"></div>
-<div id="top"><div class="brand">PROJECT <span>:</span> UNLIMITED</div><div class="pill">SAN PALMA • FREE ROAM</div></div>
-<div id="leftHud" class="panel">
- <div class="small" id="modeLabel">ON FOOT</div><div class="value lime" id="cash">$2,500</div>
- <div class="small" style="margin-top:8px">CURRENT OBJECTIVE</div>
- <div id="objective">Reach the green marker to start your first city run.</div>
-</div>
-<div id="rightHud">
- <div id="speed" class="panel"><div class="small">SPEED</div><div class="value"><span id="speedValue">0</span> <span style="font-size:10px">MPH</span></div></div>
- <div class="pill" id="cameraLabel">THIRD PERSON</div>
-</div>
-<div id="modeButtons">
- <button class="ctrl" id="cameraBtn">CAMERA</button>
- <button class="ctrl" id="mapBtn">MAP</button>
-</div>
-<div id="map"><canvas id="mapCanvas" width="112" height="112"></canvas></div>
-<div id="controls">
- <div id="stickArea"><div id="stickBase"></div><div id="stick"></div></div>
- <div id="buttons">
-  <button class="ctrl primary" id="actionBtn">ENTER CAR</button>
-  <button class="ctrl" id="boostBtn">BOOST</button>
-  <button class="ctrl" id="brakeBtn">BRAKE</button>
-  <button class="ctrl" id="missionBtn">OBJECTIVE</button>
- </div>
-</div>
-<div id="help">LEFT STICK: MOVE / STEER • CAMERA: SWITCH VIEW • ACTION: ENTER / EXIT</div>
+<div id="topbar"><div class="brand">PROJECT <b>:</b> UNLIMITED</div><div class="pill">SAN PALMA • OPEN WORLD</div></div>
+<div id="hudLeft" class="panel"><div class="kicker" id="modeLabel">ON FOOT</div><div class="money" id="cash">$2,500</div><div class="kicker">ACTIVE ACTIVITY</div><div id="objective">Explore San Palma. Find your car or visit the green city marker.</div></div>
+<div id="hudRight"><div id="speedPanel" class="panel"><div class="kicker">SPEED</div><div id="speed">0 <small style="font-size:10px">MPH</small></div></div><div class="pill" id="cameraLabel">THIRD PERSON</div></div>
+<div id="quick"><button class="ctrl" id="cameraBtn">CAMERA</button><button class="ctrl" id="garageBtn">GARAGE</button><button class="ctrl" id="mapBtn">MAP</button></div>
+<div id="mapBox"><canvas id="mapCanvas" width="112" height="112"></canvas></div>
+<div id="help">STICK: MOVE / STEER • ACTION: ENTER / EXIT • CAMERA: CHANGE VIEW</div>
+<div id="bottom"><div id="stickArea"><div id="stickBase"></div><div id="stick"></div></div><div id="buttons"><button class="ctrl primary" id="actionBtn">ENTER CAR</button><button class="ctrl" id="boostBtn">BOOST</button><button class="ctrl" id="brakeBtn">BRAKE</button><button class="ctrl" id="missionBtn">ACTIVITY</button></div></div>
 <div id="toast"></div>
+<div class="overlay" id="garageOverlay"><div class="dialog"><h2>PERSONAL GARAGE</h2><div class="sub">Choose a vehicle and paint. Your selection is saved on this device.</div><div class="cards" id="vehicleCards"></div><div class="sub" style="margin:14px 0 7px">PAINT</div><div class="actions" id="paintChoices"></div><div class="actions"><button class="ctrl primary" id="closeGarage">DONE</button></div><div id="notice">Vehicle choices are game-only. No purchases are required.</div></div></div>
+<div class="overlay" id="mapOverlay"><div class="dialog"><h2>SAN PALMA MAP</h2><div class="sub">A compact city overview. Green marker: current exploration activity. Blue markers: city districts.</div><canvas id="bigMap" width="340" height="340" style="width:100%;height:auto;border-radius:12px;background:#0b120d"></canvas><div class="actions"><button class="ctrl primary" id="closeMap">CLOSE MAP</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-(() => {
-const mount=document.getElementById('game');
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x91a7b3); scene.fog=new THREE.Fog(0x91a7b3,75,260);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
+(()=>{'use strict';
+const $=id=>document.getElementById(id), lime=0xb7ff45;
+const saveKey='project_unlimited_save_v2';
+let saved={cash:2500,vehicle:0,paint:0,objective:0};
+try{saved={...saved,...JSON.parse(localStorage.getItem(saveKey)||'{}')}}catch(e){}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb2bd);scene.fog=new THREE.Fog(0x9bb2bd,95,330);
+const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,600);
 const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;mount.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xddeeff,0x38402b,2));
-const sun=new THREE.DirectionalLight(0xffedcf,2.0);sun.position.set(-50,80,30);scene.add(sun);
-const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.85});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),mat(0x66745d));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
-const roadMat=mat(0x303538),sideMat=mat(0xaaa99d),lineMat=mat(0xe4dfbd);
-function road(x,z,w,d){let r=new THREE.Mesh(new THREE.BoxGeometry(w,.12,d),roadMat);r.position.set(x,-.02,z);scene.add(r);
- if(w>d){for(let xx=x-w/2+8;xx<x+w/2-4;xx+=12){let l=new THREE.Mesh(new THREE.BoxGeometry(5,.025,.18),lineMat);l.position.set(xx,.05,z);scene.add(l)}}
- else{for(let zz=z-d/2+8;zz<z+d/2-4;zz+=12){let l=new THREE.Mesh(new THREE.BoxGeometry(.18,.025,5),lineMat);l.position.set(x,.05,zz);scene.add(l)}}
-}
-road(0,0,18,300);road(0,0,300,18);road(70,0,18,300);road(-70,0,18,300);road(0,70,300,18);road(0,-70,300,18);
-const buildings=[];
-for(let x=-130;x<=130;x+=22){for(let z=-130;z<=130;z+=22){if(Math.abs(x)<16||Math.abs(z)<16||Math.abs(Math.abs(x)-70)<16||Math.abs(Math.abs(z)-70)<16)continue;
- let h=8+Math.random()*27,w=10+Math.random()*6,d=10+Math.random()*6;
- let b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat([0x777c7a,0x9b9282,0x66747b,0x8c8980,0x555e60][Math.floor(Math.random()*5)]));
- b.position.set(x,h/2,z);scene.add(b);buildings.push(b);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;$('game').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe5f2ff,0x47523b,2.1));
+const sun=new THREE.DirectionalLight(0xffedcf,2.0);sun.position.set(-70,100,40);scene.add(sun);
+const material=(c,rough=.88)=>new THREE.MeshStandardMaterial({color:c,roughness:rough});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(700,700),material(0x68765e));ground.rotation.x=-Math.PI/2;ground.position.y=-.16;scene.add(ground);
+const roadMat=material(0x303538), sidewalkMat=material(0x9a9a8e), stripeMat=material(0xd8d4b7);
+function addBox(w,h,d,x,y,z,mat,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);parent.add(o);return o}
+function makeRoad(x,z,w,d){addBox(w,.14,d,x,-.04,z,roadMat);if(w>d){addBox(w,.12,1.5,x,.01,z-d/2-1.3,sidewalkMat);addBox(w,.12,1.5,x,.01,z+d/2+1.3,sidewalkMat);for(let a=x-w/2+8;a<x+w/2-5;a+=14)addBox(5,.025,.16,a,.05,z,stripeMat)}else{addBox(1.5,.12,d,x-d/2-1.3,.01,z,sidewalkMat);addBox(1.5,.12,d,x+d/2+1.3,.01,z,sidewalkMat);for(let a=z-d/2+8;a<z+d/2-5;a+=14)addBox(.16,.025,5,x,.05,a,stripeMat)}}
+for(let p=-140;p<=140;p+=70){makeRoad(p,0,18,330);makeRoad(0,p,330,18)}
+// District blocks and varied building silhouettes.
+const buildingColors=[0x777d7c,0x9b9282,0x65757b,0x89877f,0x596366,0xb0a28e,0x6c7770];
+for(let x=-150;x<=150;x+=22){for(let z=-150;z<=150;z+=22){
+ if([-140,-70,0,70,140].some(v=>Math.abs(x-v)<13)||[-140,-70,0,70,140].some(v=>Math.abs(z-v)<13))continue;
+ let h=8+Math.random()*38,w=10+Math.random()*7,d=10+Math.random()*7;
+ const color=buildingColors[Math.floor(Math.random()*buildingColors.length)];
+ const b=addBox(w,h,d,x,h/2,z,material(color));b.userData.baseY=h/2;
+ if(h>25&&Math.random()>.5){addBox(w*.42,2,d*.42,x,h+1,z,material(0x41494a))}
+ // lit/dark window bands on street-facing sides
+ const winMat=material(Math.random()>.5?0x39474a:0x4d5c5d,.45);
+ for(let yy=4;yy<h-2;yy+=5){if(Math.random()>.3)addBox(w*.72,.45,.04,x,yy,z+d/2+.025,winMat)}
 }}
-const treeMat=mat(0x31543a),trunkMat=mat(0x5b4632);
-for(let i=0;i<45;i++){let x=(Math.random()-.5)*260,z=(Math.random()-.5)*260;if(Math.abs(x)<15||Math.abs(z)<15)continue;
- let t=new THREE.Mesh(new THREE.CylinderGeometry(.35,.5,3,6),trunkMat);t.position.set(x,1.5,z);scene.add(t);
- let crown=new THREE.Mesh(new THREE.ConeGeometry(2.3,6,7),treeMat);crown.position.set(x,5,z);scene.add(crown)}
-// Player and car are simple low-poly game assets, intentionally lightweight for mobile.
-const player=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.55,.8,3,6),mat(0x273b36));body.position.y=1.05;player.add(body);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.34,8,6),mat(0xc99a73));head.position.y=1.9;player.add(head);player.position.set(4,0,5);scene.add(player);
-const car=new THREE.Group();const shell=new THREE.Mesh(new THREE.BoxGeometry(2.2,.75,4.1),mat(0xb7ff45));shell.position.y=.9;car.add(shell);
-const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.65,.75,1.9),mat(0x283b40));cabin.position.set(0,1.55,-.25);car.add(cabin);
-const wheelMat=mat(0x17191a);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35]){let wh=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.25,10),wheelMat);wh.rotation.z=Math.PI/2;wh.position.set(x,.48,z);car.add(wh)}
-car.position.set(5,0,10);scene.add(car);
-const marker=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(3,.22,6,24),new THREE.MeshBasicMaterial({color:0xb7ff45}));ring.rotation.x=Math.PI/2;ring.position.y=.25;marker.add(ring);
-const beam=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,5,6),new THREE.MeshBasicMaterial({color:0xb7ff45,transparent:true,opacity:.45}));beam.position.y=2.7;marker.add(beam);marker.position.set(0,0,-48);scene.add(marker);
-let driving=false,firstPerson=false,cash=2500,speed=0,heading=0,playerHeading=0,joy={x:0,y:0},boost=false,brake=false,objectiveDone=false,showMap=false;
-const $=id=>document.getElementById(id);
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',1800)}
-function updateUI(){
- $('modeLabel').textContent=driving?'DRIVING':'ON FOOT';$('speed').style.display=driving?'block':'none';
- $('actionBtn').textContent=driving?'EXIT CAR':'ENTER CAR';$('speedValue').textContent=Math.round(Math.abs(speed)*3.1);
- $('cash').textContent='$'+cash.toLocaleString();$('cameraLabel').textContent=firstPerson?'FIRST PERSON':'THIRD PERSON';
- $('objective').textContent=objectiveDone?'City run complete. Explore San Palma or keep driving.':'Reach the green marker to start your first city run.';
-}
-function enterExit(){if(!driving&&player.position.distanceTo(car.position)<5){driving=true;speed=0;toast('Vehicle entered');}else if(driving){driving=false;player.position.set(car.position.x+3,0,car.position.z);playerHeading=heading;toast('Vehicle exited');}else toast('Move closer to the car');updateUI()}
-$('actionBtn').onclick=enterExit;
-$('cameraBtn').onclick=()=>{firstPerson=!firstPerson;updateUI()};
+const treeTrunk=material(0x584630),treeLeaf=material(0x31563b);
+for(let i=0;i<110;i++){let x=(Math.random()-.5)*310,z=(Math.random()-.5)*310;if(Math.abs(x%70)<12||Math.abs(z%70)<12)continue;
+ addBox(.55,2.7,.55,x,1.35,z,treeTrunk);
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(2.2,7,6),treeLeaf);crown.position.set(x,4,z);scene.add(crown)}
+// Player character
+const player=new THREE.Group(),pMat=material(0x253d35),skin=material(0xc99672);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.8,3,6),pMat);torso.position.y=1.05;player.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.31,8,6),skin);head.position.y=1.86;player.add(head);
+const legMat=material(0x202723);
+for(let x of [-.2,.2]){const leg=addBox(.22,.65,.25,x,.34,0,legMat,player)}
+player.position.set(4,0,5);scene.add(player);
+// Vehicle definitions and visual construction
+const vehicleDefs=[
+ {name:'Vector S',desc:'Balanced street coupe',speed:29,accel:17,cost:0},
+ {name:'Apex GT',desc:'Quick performance coupe',speed:36,accel:21,cost:900},
+ {name:'Trailhawk',desc:'Stable utility SUV',speed:25,accel:15,cost:650},
+ {name:'Metro XR',desc:'Compact city car',speed:27,accel:18,cost:450}
+];
+const paints=[0xb7ff45,0xe34a42,0x4a91df,0xe6e6e6,0x252a2d,0xe7b84c];
+let currentVehicle=Math.min(saved.vehicle,vehicleDefs.length-1),currentPaint=Math.min(saved.paint,paints.length-1);
+function buildCar(index,paintIndex){const g=new THREE.Group(),def=vehicleDefs[index],bodyMat=material(paints[paintIndex],.48),glass=material(0x263b43,.25),rubber=material(0x17191a);
+ let wide=index===2?2.35:2.05,length=index===2?4.4:4.05;
+ addBox(wide,.72,length,0,.86,0,bodyMat,g);addBox(wide*.78,.72,length*.47,0,1.52,-.22,glass,g);
+ addBox(wide*.9,.12,.45,0,1.16,length*.38,bodyMat,g);
+ for(let x of [-wide/2-.03,wide/2+.03])for(let z of [-length*.31,length*.31]){let w=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.24,10),rubber);w.rotation.z=Math.PI/2;w.position.set(x,.43,z);g.add(w)}
+ const lights=material(0xffe9b5);addBox(.42,.16,.05,-.57,.86,length/2+.025,lights,g);addBox(.42,.16,.05,.57,.86,length/2+.025,lights,g);
+ return g}
+let car=buildCar(currentVehicle,currentPaint);car.position.set(5,0,10);scene.add(car);
+function replaceCar(){const pos=car.position.clone(),rot=car.rotation.y;scene.remove(car);car=buildCar(currentVehicle,currentPaint);car.position.copy(pos);car.rotation.y=rot;scene.add(car);save()}
+let driving=false,firstPerson=false,heading=0,playerHeading=0,speed=0,joy={x:0,y:0},boost=false,brake=false;
+let cash=saved.cash,objectiveIndex=saved.objective||0,objectiveDone=false;
+const objectives=[
+ {name:'Waterfront lookout',x:0,z:-48,desc:'Visit the waterfront lookout.'},
+ {name:'Market district',x:92,z:0,desc:'Explore the market district.'},
+ {name:'Hilltop plaza',x:-92,z:92,desc:'Find the hilltop plaza.'},
+ {name:'Central avenue',x:0,z:112,desc:'Reach Central Avenue.'}
+];
+function makeMarker(){const g=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(3,.2,6,24),new THREE.MeshBasicMaterial({color:lime}));ring.rotation.x=Math.PI/2;ring.position.y=.2;g.add(ring);const beam=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,5,6),new THREE.MeshBasicMaterial({color:lime,transparent:true,opacity:.4}));beam.position.y=2.7;g.add(beam);return g}
+let marker=makeMarker();scene.add(marker);
+function setMarker(){let o=objectives[objectiveIndex%objectives.length];marker.position.set(o.x,0,o.z);$('objective').textContent=o.desc+' Reward: $500.';objectiveDone=false}
+setMarker();
+function save(){try{localStorage.setItem(saveKey,JSON.stringify({cash,vehicle:currentVehicle,paint:currentPaint,objective:objectiveIndex}))}catch(e){}}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',1900)}
+function updateUI(){$('modeLabel').textContent=driving?'DRIVING':'ON FOOT';$('speedPanel').style.display=driving?'block':'none';$('actionBtn').textContent=driving?'EXIT CAR':'ENTER CAR';$('speed').innerHTML=Math.round(Math.abs(speed)*3.1)+' <small style="font-size:10px">MPH</small>';$('cash').textContent='$'+cash.toLocaleString();$('cameraLabel').textContent=firstPerson?'FIRST PERSON':'THIRD PERSON';}
+function enterExit(){if(!driving&&player.position.distanceTo(car.position)<5){driving=true;speed=0;toast('Vehicle entered')}else if(driving){driving=false;player.position.set(car.position.x+3,0,car.position.z);playerHeading=heading;toast('Vehicle exited')}else toast('Walk closer to your vehicle');updateUI()}
+$('actionBtn').onclick=enterExit;$('cameraBtn').onclick=()=>{firstPerson=!firstPerson;updateUI()};
 $('boostBtn').onpointerdown=()=>boost=true;$('boostBtn').onpointerup=$('boostBtn').onpointerleave=()=>boost=false;
 $('brakeBtn').onpointerdown=()=>brake=true;$('brakeBtn').onpointerup=$('brakeBtn').onpointerleave=()=>brake=false;
-$('missionBtn').onclick=()=>toast(objectiveDone?'Free roam active':'Follow the green marker');
-$('mapBtn').onclick=()=>{showMap=!showMap;$('map').style.display=showMap?'block':'none'};
-$('map').style.display='block';
-// Virtual joystick
-const area=$('stickArea'),knob=$('stick');let active=false,cx=0,cy=0;
-function setJoy(e){let r=area.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),m=Math.min(42,Math.hypot(x,y)),a=Math.atan2(y,x);joy.x=Math.cos(a)*m/42;joy.y=Math.sin(a)*m/42;knob.style.transform=`translate(${joy.x*38}px,${joy.y*38}px)`}
-area.addEventListener('pointerdown',e=>{active=true;area.setPointerCapture(e.pointerId);setJoy(e)});
-area.addEventListener('pointermove',e=>{if(active)setJoy(e)});
-function release(){active=false;joy={x:0,y:0};knob.style.transform='translate(0,0)'}
+$('missionBtn').onclick=()=>toast('Explore the city and visit the green marker.');
+// Touch joystick
+const area=$('stickArea'),knob=$('stick');let stickActive=false;
+function setJoy(e){const r=area.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),m=Math.min(43,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);joy.x=Math.cos(a)*m/43;joy.y=Math.sin(a)*m/43;knob.style.transform=`translate(${joy.x*37}px,${joy.y*37}px)`}
+area.addEventListener('pointerdown',e=>{stickActive=true;area.setPointerCapture(e.pointerId);setJoy(e)});
+area.addEventListener('pointermove',e=>{if(stickActive)setJoy(e)});
+function release(){stickActive=false;joy={x:0,y:0};knob.style.transform='translate(0,0)'}
 area.addEventListener('pointerup',release);area.addEventListener('pointercancel',release);
 addEventListener('keydown',e=>{if(e.key==='w'||e.key==='ArrowUp')joy.y=-1;if(e.key==='s'||e.key==='ArrowDown')joy.y=1;if(e.key==='a'||e.key==='ArrowLeft')joy.x=-1;if(e.key==='d'||e.key==='ArrowRight')joy.x=1;if(e.key==='e')enterExit();if(e.key==='c')firstPerson=!firstPerson});
 addEventListener('keyup',e=>{if(['w','s','ArrowUp','ArrowDown'].includes(e.key))joy.y=0;if(['a','d','ArrowLeft','ArrowRight'].includes(e.key))joy.x=0});
-function drawMap(){let c=$('mapCanvas').getContext('2d');c.clearRect(0,0,112,112);c.fillStyle='#101810';c.fillRect(0,0,112,112);c.strokeStyle='#67736a';c.lineWidth=5;
- for(let p of [-70,0,70]){c.beginPath();c.moveTo(56+p*.55,0);c.lineTo(56+p*.55,112);c.stroke();c.beginPath();c.moveTo(0,56+p*.55);c.lineTo(112,56+p*.55);c.stroke()}
- let pos=driving?car.position:player.position;c.fillStyle='#b7ff45';c.beginPath();c.arc(56+pos.x*.55,56+pos.z*.55,4,0,Math.PI*2);c.fill();
- c.fillStyle='#fff';c.beginPath();c.arc(56,56-48*.55,3,0,Math.PI*2);c.fill()}
+// Garage UI
+function renderGarage(){const wrap=$('vehicleCards');wrap.innerHTML='';vehicleDefs.forEach((v,i)=>{const b=document.createElement('button');b.className='vehicle'+(i===currentVehicle?' selected':'');const owned=i===0||cash>=v.cost;b.innerHTML='<strong>'+v.name+'</strong><span>'+v.desc+'</span><br><span>'+(i===0?'STARTER':owned?'SELECT • '+v.cost+' credits':'LOCKED • '+v.cost+' credits')+'</span>';b.onclick=()=>{if(i!==0&&cash<v.cost){toast('Not enough credits yet');return}if(i!==0&&currentVehicle!==i){cash-=v.cost}currentVehicle=i;replaceCar();renderGarage();updateUI();toast(v.name+' selected')};wrap.appendChild(b)});
+ const pc=$('paintChoices');pc.innerHTML='';paints.forEach((p,i)=>{const b=document.createElement('button');b.className='ctrl';b.style.flex='1';b.style.background='#'+p.toString(16).padStart(6,'0');b.style.border=i===currentPaint?'3px solid white':'1px solid #777';b.textContent=' ';b.onclick=()=>{currentPaint=i;replaceCar();renderGarage()};pc.appendChild(b)})}
+$('garageBtn').onclick=()=>{$('garageOverlay').style.display='flex';renderGarage()};
+$('closeGarage').onclick=()=>{$('garageOverlay').style.display='none';save()};
+$('mapBtn').onclick=()=>{$('mapOverlay').style.display='flex';drawBigMap()};
+$('closeMap').onclick=()=>$('mapOverlay').style.display='none';
+function drawMini(ctx,size){ctx.clearRect(0,0,size,size);ctx.fillStyle='#101810';ctx.fillRect(0,0,size,size);ctx.strokeStyle='#68756a';ctx.lineWidth=size*.045;for(let p of [-140,-70,0,70,140]){let at=size/2+p*size/330;ctx.beginPath();ctx.moveTo(at,0);ctx.lineTo(at,size);ctx.stroke();ctx.beginPath();ctx.moveTo(0,at);ctx.lineTo(size,at);ctx.stroke()}
+ const pos=driving?car.position:player.position;ctx.fillStyle='#b7ff45';ctx.beginPath();ctx.arc(size/2+pos.x*size/330,size/2+pos.z*size/330,size*.035,0,Math.PI*2);ctx.fill();let o=objectives[objectiveIndex%objectives.length];ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(size/2+o.x*size/330,size/2+o.z*size/330,size*.025,0,Math.PI*2);ctx.fill()}
+function drawBigMap(){drawMini($('bigMap').getContext('2d'),340)}
+function drawMap(){drawMini($('mapCanvas').getContext('2d'),112)}
+// Ambient traffic: simple autonomous cars following rectangular routes, cosmetic only.
+const traffic=[],trafficColors=[0xd1d2cc,0x3e78a0,0x9b5148,0x33383a,0xd0a94c];
+for(let i=0;i<9;i++){let g=new THREE.Group(),color=material(trafficColors[i%trafficColors.length]);addBox(1.8,.65,3.4,0,.7,0,color,g);addBox(1.35,.55,1.5,0,1.25,-.15,material(0x34474c,.4),g);let lane=i%2?5:-5,axis=i%2?'x':'z',fixed=(Math.floor(i/2)%2?70:-70),start=-120+Math.random()*240;g.position.set(axis==='x'?start:fixed+lane,0,axis==='z'?start:fixed+lane);scene.add(g);traffic.push({g,axis,fixed,lane,dir:i%2?1:-1})}
 const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);
- if(driving){
-  let accel=-joy.y,turn=joy.x;let max=boost?34:23;
-  speed+=accel*(boost?23:15)*dt;if(brake)speed*=Math.pow(.05,dt);speed*=Math.pow(.985,dt);speed=THREE.MathUtils.clamp(speed,-9,max);
-  heading-=turn*dt*(.9+Math.abs(speed)*.035)*(speed<0?-1:1);
-  car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;
- }else{
-  let move=Math.hypot(joy.x,joy.y);if(move>.05){playerHeading=Math.atan2(joy.x,-joy.y);player.rotation.y=playerHeading;player.position.x+=Math.sin(playerHeading)*move*8*dt;player.position.z-=Math.cos(playerHeading)*move*8*dt;}
- }
- let target=driving?car.position:player.position;let followHeading=driving?heading:playerHeading;
- let desired;
- if(firstPerson){desired=new THREE.Vector3(target.x+Math.sin(followHeading)*.25,driving?2.1:2.4,target.z+Math.cos(followHeading)*.25);camera.position.lerp(desired,.18);camera.rotation.set(0,followHeading+Math.PI,0);}
- else{desired=new THREE.Vector3(target.x-Math.sin(followHeading)*10,6.5,target.z-Math.cos(followHeading)*10);camera.position.lerp(desired,.09);camera.lookAt(target.x,target.y+1.1,target.z);}
- marker.rotation.y+=dt*.7; if(!objectiveDone&&target.distanceTo(marker.position)<5){objectiveDone=true;cash+=500;toast('OBJECTIVE COMPLETE  +$500');updateUI()}
- drawMap();renderer.render(scene,camera);
-}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
+ if(driving){let accel=-joy.y,turn=joy.x,max=vehicleDefs[currentVehicle].speed+(boost?8:0);speed+=accel*vehicleDefs[currentVehicle].accel*dt;speed*=Math.pow(brake?.03:.988,dt);speed=THREE.MathUtils.clamp(speed,-8,max);heading-=turn*dt*(.9+Math.abs(speed)*.035)*(speed<0?-1:1);car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt}
+ else{let mag=Math.min(1,Math.hypot(joy.x,joy.y));if(mag>.04){playerHeading=Math.atan2(joy.x,-joy.y);player.rotation.y=playerHeading;player.position.x+=Math.sin(playerHeading)*mag*7.5*dt;player.position.z-=Math.cos(playerHeading)*mag*7.5*dt}}
+ for(const t of traffic){let p=t.g.position;if(t.axis==='x'){p.x+=t.dir*7*dt;if(Math.abs(p.x)>155)t.dir*=-1;t.g.rotation.y=t.dir>0?Math.PI/2:-Math.PI/2}else{p.z+=t.dir*7*dt;if(Math.abs(p.z)>155)t.dir*=-1;t.g.rotation.y=t.dir>0?0:Math.PI}}
+ marker.rotation.y+=dt*.8;
+ const target=driving?car.position:player.position,face=driving?heading:playerHeading;
+ if(!objectiveDone&&target.distanceTo(marker.position)<5){objectiveDone=true;cash+=500;objectiveIndex++;save();toast('EXPLORATION COMPLETE  +$500');setTimeout(()=>{setMarker();save()},1500)}
+ let desired;if(firstPerson){desired=new THREE.Vector3(target.x+Math.sin(face)*.3,driving?2.05:2.35,target.z+Math.cos(face)*.3);camera.position.lerp(desired,.22);camera.rotation.set(0,face+Math.PI,0)}
+ else{desired=new THREE.Vector3(target.x-Math.sin(face)*10,6.4,target.z-Math.cos(face)*10);camera.position.lerp(desired,.1);camera.lookAt(target.x,target.y+1.1,target.z)}
+ updateUI();drawMap();renderer.render(scene,camera)}
 updateUI();animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
 })();
